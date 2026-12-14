@@ -106,7 +106,7 @@ process retrieve_dm {
     name = "${id}.interval.all.fps.${threshold}.bed"
     """
     cat ${bedgraph} \
-        | awk -v OFS="\t" -v cutoff=${threshold} '\$8 <= cutoff { print \$1, \$2-3, \$3+3; }' \
+        | awk -v OFS="\t" -v cutoff=${threshold} '!/^#/ && \$8 <= cutoff { print \$1, \$2-3, \$3+3; }' \
         |  bedops -m - \
         > ${name}
     """
